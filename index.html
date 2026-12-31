@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>For you ya rouhi</title>
+<meta name="claude:search" content="A red romantic love letter page. Tap the sealed envelope to open it and read a letter with photos. An interactive digital love note.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#7a0a1e;color:#fff1f2;font:18px/1.7 Lora,Georgia,serif;text-align:center;overflow-x:hidden}
+h1,h2{font-family:'Dancing Script',cursive;font-size:2.4rem;line-height:1.2}
+#start{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+#env{position:relative;width:min(320px,86vw);aspect-ratio:3/2;background:#d7263d;border:0;border-radius:8px;cursor:pointer;padding:0;box-shadow:0 20px 40px #0006;perspective:800px}
+#flap{position:absolute;inset:0 0 45% 0;background:#b5152b;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:2}
+#seal{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);font-size:52px;color:#ffd6dc;z-index:3;transition:opacity .3s}
+#env.open #flap{transform:rotateX(180deg)}
+#env.open #seal{opacity:0}
+#letter{display:none;max-width:560px;margin:auto;padding:24px 18px 60px}
+#paper{background:#fff6f4;color:#4a0a14;border-radius:6px;padding:28px 22px;box-shadow:0 20px 40px #0006}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.photo{background:#fff;padding:8px 8px 28px;transform:rotate(-2deg)}
+.photo:nth-child(even){transform:rotate(2deg)}
+.photo div,.photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#f6c5cc;color:#7a0a1e}
+.photo div{display:flex;align-items:center;justify-content:center;font-size:40px}
+.h{position:fixed;bottom:-40px;color:#ff8fa3;pointer-events:none;animation:up 6s linear forwards}
+@keyframes up{to{transform:translateY(-115vh);opacity:0}}
+@media (prefers-reduced-motion:reduce){.h{display:none}}
+#paper{position:relative;margin:24px 0;padding:44px 24px 34px;background:repeating-linear-gradient(#fff6f4 0 35px,#f8d3d9 35px 36px);border:3px double #b5152b;outline:8px solid #fff6f4;font:700 1.15rem/36px Lora,Georgia,serif}
+#paper p::before,#paper p::after{content:' ♥ ';color:#d7263d}
+#paper p{margin:0 0 36px}
+#paper::before,#paper::after{position:absolute;color:#d7263d;font-size:30px;line-height:1}
+#paper::before{content:'❦ ♥ ❦';top:8px;left:0;right:0}
+#paper::after{content:'♥';bottom:8px;right:14px}
+.photos{display:block;margin:0}
+.photo{display:block;width:48%;margin:18px 0;padding:6px 6px 20px;box-shadow:0 10px 24px #0007;cursor:pointer;border:0}
+.photo img{height:auto;aspect-ratio:auto}
+.photo.big{position:fixed;z-index:9;inset:0;margin:auto;width:min(92vw,520px);height:max-content;transform:none!important}
+.photo.big img{max-height:80vh;object-fit:contain}
+</style></head><body>
+<main id="start">
+<h1>You’ve got mail, my love</h1>
+<button id="env" aria-label="Open the letter"><span id="flap"></span><span id="seal">♥</span></button>
+<p>Tap to open</p>
+<form id="lock" hidden><input id="pw" type="password" inputmode="numeric" aria-label="Password" placeholder="Password" autocomplete="off" autocapitalize="none" style="font:inherit;padding:8px 12px;border:0;border-radius:6px;width:180px"> <button style="font:inherit;padding:8px 16px;border:0;border-radius:6px;background:#ffd6dc;color:#7a0a1e">Open</button><p id="err" role="alert"></p></form>
+</main>
+<article id="letter">
+<svg viewBox="0 0 200 230" style="display:block;width:70%;max-width:260px;margin:0 auto" role="img" aria-label="Bouquet of red roses">
+<path d="M100 200L55 80M100 200L100 60M100 200L145 80M100 200L75 100M100 200L125 100" stroke="#3f7d3a" stroke-width="4"/>
+<g fill="#4f9a46"><ellipse cx="38" cy="100" rx="24" ry="10" transform="rotate(30 38 100)"/><ellipse cx="162" cy="100" rx="24" ry="10" transform="rotate(-30 162 100)"/></g>
+<defs><g id="rose"><circle r="25" fill="#e0233f" stroke="#8d0a20" stroke-width="2"/><path d="M-15 2C-13-18 18-18 16 2C14 16-10 16-9 1C-8-9 9-9 8 1C7 8-2 7-1 1" fill="none" stroke="#8d0a20" stroke-width="3" stroke-linecap="round"/></g></defs>
+<use href="#rose" x="55" y="75"/><use href="#rose" x="145" y="75"/><use href="#rose" x="100" y="45"/><use href="#rose" x="78" y="103"/><use href="#rose" x="122" y="103"/>
+<path d="M45 112L100 130L155 112L112 205L125 228L100 218L75 228L88 205Z" fill="#ffd6dc"/>
+<path d="M100 196C75 180 70 215 100 201C130 215 125 180 100 196" fill="#b5152b"/>
+</svg>
+<div id="paper">
+<p>ahla habibi<br>
+semahni ali sar binetna prd hedhi naarf ena ghlot maak barcha w nchalah tsemahni ama wlh kol haja amltha khayba rani wlh flokhr nkhamm fik w nkhamm ken alik w tnejm ts2al louled kifech nahki maahom ki taarkna</p>
+<p>ama habit n9olk rani nhebk brcha w nchalah tsemahni ali sar binetna kol ena bnsba lili manich chntbadl maak w kima ena mazlt nhebk w chno93d nhebk juste nchalah nty mazlt thebni w ken mazlt thebni hata chwya nchlh tsemahni w nrj3o ki 9bal<br>
+nhebk brchaaa w semahni mara okhraa</p>
+<h2>Ayoub ♥</h2>
+</div>
+<div class="photos">
+<div class="photo"><img alt="Our photo" src="nourhen.jpg"></div>
+<div class="photo"><img alt="Our photo" src="nourhen1.jpg"></div>
+<div class="photo"><img alt="Our photo" src="nourhen2.jpg"></div>
+<div class="photo"><img alt="Our photo" src="nourhen3.jpg"></div>
+</div>
+<section style="padding:24px 0 80px">
+<h2>Tsemahni? ♥</h2>
+<div id="btns"><button id="yes">Yes ♥</button> <button id="no">No</button></div>
+<p id="ans" role="status"></p>
+</section>
+<style>#btns button{font:700 17px Lora,serif;padding:10px 18px;margin:6px;border:0;border-radius:30px;background:#ffd6dc;color:#7a0a1e;cursor:pointer;position:relative;transition:left .2s,top .2s}</style>
+<script>
+no.onclick=()=>{if(no.textContent==='No')no.textContent='Yes ♥';else yes.onclick()};
+yes.onclick=()=>{ans.textContent='Nhebk brchaaa ♥';for(let i=0;i<60;i++){const h=document.createElement('span');h.className='h';h.textContent='♥';h.style.left=Math.random()*95+'vw';h.style.fontSize=18+Math.random()*34+'px';h.style.animationDelay=Math.random()+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),8000)}};
+</script>
+</article>
+<script>
+const env=document.getElementById('env');
+const rnd=(a,b)=>a+Math.random()*(b-a);
+[...document.querySelectorAll('.photo')].forEach((p,i)=>{
+p.style.marginLeft=(i%2?rnd(40,50):rnd(0,10))+'%';
+p.style.transform='rotate('+(i%2?rnd(3,9):-rnd(3,9))+'deg)';
+if(i<2)paper.before(p);
+p.onclick=()=>p.classList.toggle('big');
+});
+env.onclick=()=>{lock.hidden=false;pw.focus()};
+lock.onsubmit=e=>{e.preventDefault();if(env.disabled)return;
+if(pw.value.trim().toLowerCase()!=='101126'){err.textContent='Wrong password, try again ♥';return}
+lock.hidden=true;env.classList.add('open');env.disabled=true;
+setTimeout(()=>{start.style.display='none';letter.style.display='block';scrollTo(0,0);
+setInterval(()=>{const h=document.createElement('span');h.className='h';h.textContent='♥';h.style.left=Math.random()*95+'vw';h.style.fontSize=14+Math.random()*22+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),6000)},450)},900)};
+</script>
+</body></html>
